@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Inherit the form view to replace Refuse button with Fail and add Pass button -->
+        <record id="hr_applicant_view_form_inherit" model="ir.ui.view">
+            <field name="name">hr.applicant.form.inherit</field>
+            <field name="model">hr.applicant</field>
+            <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+            <field name="arch" type="xml">
+                <!-- Replace the Refuse button with Fail button -->
+                <xpath expr="//header/button[@name='archive_applicant']" position="replace">
+                    <button string="Fail" name="action_fail_applicant" type="object"
+                            attrs="{'invisible': [('active', '=', False)]}" data-hotkey="x"/>
+                </xpath>
+
+                <!-- Add Pass button next to Fail button -->
+                <xpath expr="//header/button[@name='action_fail_applicant']" position="after">
+                    <button string="Pass" name="action_pass_applicant" type="object"
+                            attrs="{'invisible': [('active', '=', False)]}" data-hotkey="p"
+                            class="btn-primary"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Inherit the kanban view to update the dropdown menu -->
+        <record id="hr_kanban_view_applicant_inherit" model="ir.ui.view">
+            <field name="name">hr.applicant.kanban.inherit</field>
+            <field name="model">hr.applicant</field>
+            <field name="inherit_id" ref="hr_recruitment.hr_kanban_view_applicant"/>
+            <field name="arch" type="xml">
+                <!-- Update the archive button in the kanban dropdown - use text content instead of name attribute -->
+                <xpath expr="//t[@t-name='kanban-box']//a[contains(text(), 'Archive')]" position="replace">
+                    <a role="menuitem" name="action_fail_applicant" type="object" class="dropdown-item">Fail</a>
+                </xpath>
+
+                <!-- Also update the Refuse button if it exists -->
+                <xpath expr="//t[@t-name='kanban-box']//a[contains(text(), 'Refuse')]" position="replace">
+                    <a role="menuitem" name="action_fail_applicant" type="object" class="dropdown-item">Fail</a>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Wizard Form View -->
+        <record id="view_recruitment_reports_wizard_form" model="ir.ui.view">
+            <field name="name">recruitment.reports.wizard.form</field>
+            <field name="model">recruitment.reports.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Recruitment Report">
+                    <sheet>
+                        <group>
+                            <group string="Date Range">
+                                <field name="date_from"/>
+                                <field name="date_to"/>
+                            </group>
+                            <group string="Filters">
+                                <field name="job_id"/>
+                                <field name="stage_id"/>
+                                <field name="company_id"/>
+                                <field name="report_type"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <!--button name="action_generate_report" string="Generate Report" type="object" class="btn-primary"/-->
+                        <button name="action_view_applications" string="View Applications" type="object" class="btn-secondary"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action for the Wizard -->
+        <record id="action_recruitment_reports_wizard" model="ir.actions.act_window">
+            <field name="name">Recruitment Reports</field>
+            <field name="res_model">recruitment.reports.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="view_id" ref="view_recruitment_reports_wizard_form"/>
+        </record>
+
+        <!-- Menu Items -->
+        <menuitem id="menu_hr_recruitment_reports" name="Recruitment Reports"
+                  parent="hr_recruitment.report_hr_recruitment" sequence="10"/>
+
+        <menuitem id="menu_hr_recruitment_reports_wizard" name="Generate Report"
+                  parent="menu_hr_recruitment_reports" action="action_recruitment_reports_wizard" sequence="10"/>
+
+        <!-- Inherit the HR Job view to add a smart button for reports -->
+        <record id="view_hr_job_form_inherit_reports" model="ir.ui.view">
+            <field name="name">hr.job.form.inherit.reports</field>
+            <field name="model">hr.job</field>
+            <field name="inherit_id" ref="hr.view_hr_job_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button class="oe_stat_button"
+                        name="%(action_recruitment_reports_wizard)d"
+                        type="action"
+                        icon="fa-bar-chart"
+                        context="{'default_job_id': active_id}">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_text">Reports</span>
+                        </div>
+                    </button>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Inherit the Recruitment Stage view to add a smart button for reports -->
+        <record id="view_hr_recruitment_stage_form_inherit_reports" model="ir.ui.view">
+            <field name="name">hr.recruitment.stage.form.inherit.reports</field>
+            <field name="model">hr.recruitment.stage</field>
+            <field name="inherit_id" ref="hr_recruitment.hr_recruitment_stage_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position="before">
+                    <header>
+                        <button name="%(action_recruitment_reports_wizard)d"
+                                type="action"
+                                class="oe_stat_button"
+                                icon="fa-bar-chart"
+                                context="{'default_stage_id': active_id}">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Stage Reports</span>
+                            </div>
+                        </button>
+                    </header>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
